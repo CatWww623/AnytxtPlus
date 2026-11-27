@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <UseWPF>true</UseWPF>
+    <UseWindowsForms>true</UseWindowsForms>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <ApplicationIcon>Assets/AnytxtPlus.ico</ApplicationIcon>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+  </PropertyGroup>
+  <ItemGroup><Resource Include="Assets/AnytxtPlus.ico" /></ItemGroup>
+  <ItemGroup><ProjectReference Include="../AnytxtPlus.Core/AnytxtPlus.Core.csproj" /></ItemGroup>
+</Project>

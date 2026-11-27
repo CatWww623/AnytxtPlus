@@ -1,0 +1,8 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/AnytxtPlus.Core/AnytxtPlus.Core.csproj" />
+    <Project Path="src/AnytxtPlus.Host/AnytxtPlus.Host.csproj" />
+    <Project Path="src/AnytxtPlus.App/AnytxtPlus.App.csproj" />
+  </Folder>
+  <Folder Name="/tests/"><Project Path="tests/AnytxtPlus.Tests/AnytxtPlus.Tests.csproj" /><Project Path="tests/AnytxtPlus.UiTests/AnytxtPlus.UiTests.csproj" /><Project Path="tests/AnytxtPlus.ScopeTests/AnytxtPlus.ScopeTests.csproj" /></Folder>
+</Solution>

@@ -1,0 +1,72 @@
+<Window x:Class="AnytxtPlus.App.MainWindow" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" Title="AnytxtPlus · 本地全文检索" Width="1480" Height="900" MinWidth="1080" MinHeight="650" WindowStartupLocation="CenterScreen" WindowStyle="None" AllowsTransparency="True" Background="Transparent" UseLayoutRounding="True" Icon="Assets/AnytxtPlus.ico">
+  <Border Background="{DynamicResource BackgroundBrush}" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1" CornerRadius="16">
+    <Grid Margin="16,8,16,12">
+      <Grid.RowDefinitions><RowDefinition Height="48" /><RowDefinition Height="Auto" /><RowDefinition Height="*" /><RowDefinition Height="Auto" /></Grid.RowDefinitions>
+      <Grid x:Name="TitleBar" Background="Transparent" MouseLeftButtonDown="DragWindow">
+        <Grid.ColumnDefinitions><ColumnDefinition /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
+        <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+          <Image Source="Assets/AnytxtPlus.ico" Width="30" Height="30" Margin="6,0,12,0" />
+          <TextBlock Text="AnytxtPlus" FontSize="19" FontWeight="SemiBold" VerticalAlignment="Center" />
+          <TextBlock x:Name="VersionLabel" Margin="8,0,0,0" FontSize="14" VerticalAlignment="Center" Foreground="{DynamicResource MutedBrush}" />
+          <Border Width="1" Height="18" Background="{DynamicResource BorderBrush}" Margin="16,0" />
+          <TextBlock Text="本地全文检索" FontSize="15" VerticalAlignment="Center" Foreground="{DynamicResource MutedBrush}" />
+        </StackPanel>
+        <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+          <Button Content="调色盘" Click="ToggleTheme" ToolTip="超级调色盘" />
+          <Button Content="密码" Click="ArchivePasswordDialog" /><Button Content="设置" Click="OpenSettings" />
+          <Border Width="1" Height="20" Background="{DynamicResource BorderBrush}" Margin="10,0" />
+          <Button Style="{StaticResource CaptionActionButton}" Click="Minimize" AutomationProperties.Name="最小化" ToolTip="最小化"><Path Data="M 1,6 L 11,6" Style="{StaticResource CaptionGlyph}" /></Button>
+          <Button Style="{StaticResource CaptionActionButton}" Click="Maximize" AutomationProperties.Name="最大化或还原" ToolTip="最大化或还原"><Path x:Name="MaximizeGlyph" Data="M 1,1 L 11,1 11,11 1,11 Z" Style="{StaticResource CaptionGlyph}" /></Button>
+          <Button Style="{StaticResource CloseCaptionButton}" Click="CloseWindow" AutomationProperties.Name="关闭到托盘" ToolTip="关闭到托盘"><Path Data="M 1,1 L 11,11 M 11,1 L 1,11" Style="{StaticResource CaptionGlyph}" /></Button>
+        </StackPanel>
+      </Grid>
+      <StackPanel Grid.Row="1" Margin="0,8,0,12">
+        <Grid><Grid.ColumnDefinitions><ColumnDefinition /><ColumnDefinition Width="Auto" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions><TextBox x:Name="Query" FontSize="17" Padding="14,12" KeyDown="QueryKey" AutomationProperties.Name="搜索关键词或正则表达式" ToolTip="支持引号短语；普通检索中使用 -词 排除内容" /><Button Grid.Column="1" Content="搜索" MinWidth="90" Click="SearchClick" BorderBrush="{DynamicResource AccentBrush}" /><Button Grid.Column="2" Content="取消" Click="CancelSearch" /></Grid>
+        <WrapPanel Margin="2,5,0,0">
+          <CheckBox x:Name="RegexMode" Content="正则表达式" />
+          <CheckBox x:Name="CaseMode" Content="区分大小写" />
+          <CheckBox x:Name="MultilineMode" Content="跨行匹配" />
+          <ComboBox x:Name="Operator" SelectedIndex="0"><ComboBoxItem Content="全部词" /><ComboBoxItem Content="任一词" /></ComboBox>
+          <Grid>
+            <TextBox x:Name="Extension" Width="112" AutomationProperties.Name="文件后缀筛选" ToolTip="输入一个后缀，如 pdf 或 .pdf。留空不限格式。" />
+            <TextBlock Text="后缀，如 pdf" Foreground="{DynamicResource MutedBrush}" Margin="14,0,10,0" VerticalAlignment="Center" IsHitTestVisible="False">
+              <TextBlock.Style>
+                <Style TargetType="TextBlock">
+                  <Setter Property="Visibility" Value="Collapsed" />
+                  <Style.Triggers>
+                    <DataTrigger Binding="{Binding Text, ElementName=Extension}" Value=""><Setter Property="Visibility" Value="Visible" /></DataTrigger>
+                  </Style.Triggers>
+                </Style>
+              </TextBlock.Style>
+            </TextBlock>
+          </Grid>
+          <Grid>
+            <TextBox x:Name="PathFilter" Width="170" AutomationProperties.Name="文件路径筛选" ToolTip="输入完整路径中包含的文字，如目录名“报表”或文件名的一部分。留空不限路径。" />
+            <TextBlock Text="路径包含，如 报表" Foreground="{DynamicResource MutedBrush}" Margin="14,0,10,0" VerticalAlignment="Center" IsHitTestVisible="False">
+              <TextBlock.Style>
+                <Style TargetType="TextBlock">
+                  <Setter Property="Visibility" Value="Collapsed" />
+                  <Style.Triggers>
+                    <DataTrigger Binding="{Binding Text, ElementName=PathFilter}" Value=""><Setter Property="Visibility" Value="Visible" /></DataTrigger>
+                  </Style.Triggers>
+                </Style>
+              </TextBlock.Style>
+            </TextBlock>
+          </Grid>
+          <ComboBox x:Name="SortMode" SelectedIndex="0"><ComboBoxItem Content="修改时间" /><ComboBoxItem Content="文件名" /></ComboBox>
+          <Button Content="导出结果" Click="ExportResults" Padding="10,5" />
+          <TextBlock Text="引号表示短语，-词 排除" Foreground="{DynamicResource MutedBrush}" VerticalAlignment="Center" Margin="8,0" />
+        </WrapPanel>
+      </StackPanel>
+      <Grid Grid.Row="2">
+        <Grid.ColumnDefinitions><ColumnDefinition Width="220" MinWidth="170" /><ColumnDefinition Width="6" /><ColumnDefinition Width="*" MinWidth="300" /><ColumnDefinition Width="6" /><ColumnDefinition Width="460" MinWidth="300" /></Grid.ColumnDefinitions>
+        <Border Background="{DynamicResource SurfaceBrush}" CornerRadius="12" Padding="10"><Grid><Grid.RowDefinitions><RowDefinition Height="Auto" /><RowDefinition Height="Auto" /><RowDefinition Height="*" /><RowDefinition Height="Auto" /></Grid.RowDefinitions><TextBlock Text="搜索目录" FontSize="16" FontWeight="SemiBold" Margin="8,8,0,12" /><WrapPanel Grid.Row="1"><Button Content="＋ 添加" Click="AddSource" /><Button Content="规则" Click="EditRules" /><Button Content="移除" Click="RemoveSource" /></WrapPanel><ListBox x:Name="Sources" Grid.Row="2" SelectionChanged="SourceSelected"><ListBox.ItemTemplate><DataTemplate><StackPanel><TextBlock Text="{Binding Label}" TextWrapping="Wrap" FontWeight="SemiBold" /><TextBlock Text="{Binding Path}" FontSize="11" TextWrapping="Wrap" Foreground="{DynamicResource MutedBrush}" Margin="0,5,0,0" /></StackPanel></DataTemplate></ListBox.ItemTemplate></ListBox><StackPanel Grid.Row="3"><Button Content="核对主文件表清单" Click="ScanNow" /><Button x:Name="PauseButton" Content="暂停索引" Click="PauseIndex" /><Button Content="索引任务与文件" Click="ShowIndexTasks" /><Button Content="查看问题文件" Click="ShowIssues" /><TextBlock Text="索引在后台持续更新。&#10;关闭窗口后可从托盘唤回。" FontSize="11" Foreground="{DynamicResource MutedBrush}" TextWrapping="Wrap" Margin="8,12,4,6" /></StackPanel></Grid></Border>
+        <GridSplitter Grid.Column="1" Width="6" HorizontalAlignment="Stretch" Background="Transparent" />
+        <Grid Grid.Column="2" Margin="8,0"><Grid.RowDefinitions><RowDefinition Height="Auto" /><RowDefinition Height="*" /><RowDefinition Height="Auto" /></Grid.RowDefinitions><TextBlock x:Name="ResultStatus" Text="添加目录，建立索引后即可搜索" Foreground="{DynamicResource MutedBrush}" Margin="6,8,6,12" TextWrapping="Wrap" /><ListBox x:Name="Results" Grid.Row="1" SelectionChanged="ResultSelected" MouseDoubleClick="OpenSelected" VirtualizingPanel.IsVirtualizing="True" VirtualizingPanel.VirtualizationMode="Recycling" ScrollViewer.CanContentScroll="True"><ListBox.ItemTemplate><DataTemplate><StackPanel Margin="1,2,1,5"><Grid><Grid.ColumnDefinitions><ColumnDefinition /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions><TextBlock Text="{Binding Name}" FontSize="15" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" /><TextBlock Grid.Column="1" Text="{Binding Format}" Foreground="{DynamicResource AccentBrush}" Margin="8,0,0,0" /></Grid><TextBlock Text="{Binding Snippet}" TextWrapping="Wrap" MaxHeight="60" Margin="0,8,0,6" /><TextBlock Text="{Binding Path}" TextTrimming="CharacterEllipsis" Foreground="{DynamicResource MutedBrush}" FontSize="11" /><TextBlock Text="{Binding Member}" TextTrimming="CharacterEllipsis" Foreground="{DynamicResource MutedBrush}" FontSize="11" /><TextBlock Text="{Binding Location}" Foreground="{DynamicResource AccentBrush}" FontSize="11" Margin="0,5,0,0" /></StackPanel></DataTemplate></ListBox.ItemTemplate></ListBox><StackPanel x:Name="ResultPager" Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,6,0,0" Visibility="Collapsed"><Button x:Name="PreviousResultButton" Content="上一页" Click="PreviousResults" /><TextBlock x:Name="ResultPageNumber" VerticalAlignment="Center" Margin="8,0" /><Button x:Name="NextResultButton" Content="下一页" Click="NextResults" /></StackPanel></Grid>
+        <GridSplitter Grid.Column="3" Width="6" HorizontalAlignment="Stretch" Background="Transparent" />
+        <Border Grid.Column="4" Background="{DynamicResource SurfaceBrush}" CornerRadius="12" Padding="12"><Grid><Grid.RowDefinitions><RowDefinition Height="Auto" /><RowDefinition Height="Auto" /><RowDefinition Height="*" /><RowDefinition Height="Auto" /></Grid.RowDefinitions><StackPanel><TextBlock x:Name="PreviewTitle" Text="内容预览" FontSize="16" FontWeight="SemiBold" Margin="3,5,0,8" TextTrimming="CharacterEllipsis" /><TextBlock x:Name="PreviewNote" Text="选择结果以查看匹配上下文" Foreground="{DynamicResource MutedBrush}" TextWrapping="Wrap" Margin="3,0,3,8" /><ComboBox x:Name="Segments" DisplayMemberPath="Location" SelectionChanged="SegmentSelected" /></StackPanel><WrapPanel Grid.Row="1" Margin="0,5,0,8"><Button Content="上一处" Click="PreviousMatch" /><Button Content="下一处" Click="NextMatch" /><TextBlock x:Name="MatchStatus" VerticalAlignment="Center" Foreground="{DynamicResource MutedBrush}" Margin="8,0" /></WrapPanel><TabControl Grid.Row="2"><TabItem Header="文字与命中"><RichTextBox x:Name="PreviewText" IsReadOnly="True" IsDocumentEnabled="True" VerticalScrollBarVisibility="Auto" Background="Transparent" Foreground="{DynamicResource TextBrush}" BorderThickness="0" Padding="3" /></TabItem><TabItem Header="PDF / 图片"><Grid><Grid.RowDefinitions><RowDefinition Height="Auto" /><RowDefinition Height="*" /></Grid.RowDefinitions><WrapPanel><Button Content="上一页" Click="PreviousPage" /><TextBox x:Name="PageNumber" Text="1" Width="45" /><Button Content="显示" Click="RenderPage" /><Button Content="下一页" Click="NextPage" /></WrapPanel><ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Auto"><Image x:Name="OriginalImage" Stretch="Uniform" /></ScrollViewer></Grid></TabItem></TabControl><WrapPanel Grid.Row="3" Margin="0,8,0,0"><Button Content="打开文件" Click="OpenSelected" /><Button Content="所在目录" Click="OpenFolder" /><Button Content="复制路径" Click="CopyPath" /></WrapPanel></Grid></Border>
+      </Grid>
+      <StackPanel Grid.Row="3" Margin="6,12,6,0"><TextBlock x:Name="IndexState" Text="正在连接后台索引主机…" Foreground="{DynamicResource MutedBrush}" TextWrapping="Wrap" /><ProgressBar x:Name="IndexProgress" Height="5" Margin="0,7,0,3" Minimum="0" Maximum="1" Foreground="{DynamicResource AccentBrush}" Background="{DynamicResource InputBrush}" /><ItemsControl x:Name="ActiveIndexFiles"><ItemsControl.ItemTemplate><DataTemplate><DockPanel Margin="0,2"><TextBlock DockPanel.Dock="Left" Text="{Binding Stage}" Foreground="{DynamicResource AccentBrush}" FontSize="11" Width="180" /><TextBlock Text="{Binding Path}" Foreground="{DynamicResource MutedBrush}" FontSize="11" TextTrimming="CharacterEllipsis" /></DockPanel></DataTemplate></ItemsControl.ItemTemplate></ItemsControl><TextBlock x:Name="CurrentFile" Foreground="{DynamicResource MutedBrush}" FontSize="11" TextTrimming="CharacterEllipsis" Margin="0,3,0,0" /></StackPanel>
+    </Grid>
+  </Border>
+</Window>
